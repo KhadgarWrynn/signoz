@@ -180,6 +180,14 @@ export default defineConfig(({ mode }): UserConfig => {
 			'process.env.DOCS_BASE_URL': JSON.stringify(env.VITE_DOCS_BASE_URL),
 			'process.env.ENVIRONMENT': JSON.stringify(env.VITE_ENVIRONMENT),
 			'process.env.VERSION': JSON.stringify(env.VITE_VERSION),
+			// OpenTelemetry 浏览器侧日志采集
+			'process.env.OTEL_ENABLED': JSON.stringify(env.VITE_OTEL_ENABLED),
+			'process.env.OTEL_EXPORTER_OTLP_ENDPOINT': JSON.stringify(
+				env.VITE_OTEL_EXPORTER_OTLP_ENDPOINT,
+			),
+			'process.env.OTEL_SERVICE_NAME': JSON.stringify(
+				env.VITE_OTEL_SERVICE_NAME || 'signoz-web',
+			),
 		},
 		// In production, use relative paths so assets work with any base path injected by the backend.
 		// In dev, use the configured base path for proper HMR and routing.

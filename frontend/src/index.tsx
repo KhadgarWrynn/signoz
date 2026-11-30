@@ -6,7 +6,9 @@ import { AppRouterProvider } from 'app/AppRouterProvider';
 import { createAppRouter } from 'app/createAppRouter';
 import AppRoutes from 'AppRoutes';
 import { AxiosError } from 'axios';
+import { IS_DEV } from 'lib/env';
 import { configureOverlayScrollbars } from 'lib/configureOverlayScrollbars';
+import { initializeOtelLogs } from 'lib/otel/initialize';
 import { NuqsAdapter } from 'nuqs/adapters/react-router/v7';
 import { AppProvider } from 'providers/App/App';
 import store from 'store';
@@ -18,6 +20,22 @@ import 'lib/monaco/loader';
 import './ReactI18';
 
 import 'styles.scss';
+
+// === OpenTelemetry 浏览器侧日志采集 ===
+// 必须在尽可能早的位置初始化，这样才能 patch 住 console API。
+// 若 OTel 未启用或初始化失败，静默降级，不影响主流程。
+try {
+	initializeOtelLogs({
+		enabled: process.env.OTEL_ENABLED === 'true',
+		endpoint: process.env.OTEL_EXPORTER_OTLP_ENDPOINT || '',
+		serviceName: process.env.OTEL_SERVICE_NAME || 'signoz-web',
+		environment: process.env.ENVIRONMENT || (IS_DEV ? 'development' : 'production'),
+		version: process.env.VERSION,
+		debug: IS_DEV,
+	});
+} catch (err) {
+	console.warn('[otel] 初始化失败（已忽略）:', err);
+}
 
 installTranslationResilience();
 configureOverlayScrollbars();

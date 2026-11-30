@@ -32,6 +32,11 @@ interface ImportMetaEnv {
 	readonly VITE_DOCS_BASE_URL: string;
 	readonly VITE_ENVIRONMENT: string;
 	readonly VITE_VERSION: string;
+	// OpenTelemetry 浏览器侧日志采集（通过 OTLP HTTP 导出到 signoz-otel-collector）
+	readonly VITE_OTEL_ENABLED: string;
+	/** OTLP HTTP base endpoint（不含 /v1/logs）, 如 http://signoz-otel-collector:4318 */
+	readonly VITE_OTEL_EXPORTER_OTLP_ENDPOINT: string;
+	readonly VITE_OTEL_SERVICE_NAME: string;
 }
 
 interface ImportMeta {
