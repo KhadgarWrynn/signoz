@@ -7,6 +7,7 @@ import { createAppRouter } from 'app/createAppRouter';
 import AppRoutes from 'AppRoutes';
 import { AxiosError } from 'axios';
 import { configureOverlayScrollbars } from 'lib/configureOverlayScrollbars';
+import { initFrontendLogs } from 'lib/telemetry/frontendLogs/initFrontendLogs';
 import { NuqsAdapter } from 'nuqs/adapters/react-router/v7';
 import { AppProvider } from 'providers/App/App';
 import store from 'store';
@@ -21,6 +22,7 @@ import 'styles.scss';
 
 installTranslationResilience();
 configureOverlayScrollbars();
+initFrontendLogs();
 
 const queryClient = new QueryClient({
 	defaultOptions: {

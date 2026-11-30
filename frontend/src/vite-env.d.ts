@@ -32,6 +32,11 @@ interface ImportMetaEnv {
 	readonly VITE_DOCS_BASE_URL: string;
 	readonly VITE_ENVIRONMENT: string;
 	readonly VITE_VERSION: string;
+	readonly VITE_OTEL_LOGS_ENABLED: string;
+	readonly VITE_OTEL_LOGS_CONSOLE_CAPTURE: string;
+	readonly VITE_OTEL_EXPORTER_OTLP_ENDPOINT: string;
+	readonly VITE_OTEL_EXPORTER_OTLP_HEADERS: string;
+	readonly VITE_OTEL_SERVICE_NAME: string;
 }
 
 interface ImportMeta {
